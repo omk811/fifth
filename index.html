@@ -1,0 +1,2102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مسابقة اللغة العربية للصف الخامس</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #667eea;
+            font-size: 1.2em;
+            margin: 0;
+        }
+        
+        .question {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-right: 5px solid #667eea;
+            transition: transform 0.2s;
+        }
+        
+        .question:hover {
+            transform: translateX(-5px);
+        }
+        
+        .question-header {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+        
+        .option input[type="radio"] {
+            margin-left: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+            color: #2d3748;
+        }
+        
+        .option.correct {
+            background: #c6f6d5;
+            border-color: #48bb78;
+        }
+        
+        .option.incorrect {
+            background: #fed7d7;
+            border-color: #f56565;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .check-btn {
+            background: #667eea;
+        }
+        
+        .check-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .reset-btn {
+            background: #718096;
+            display: none;
+        }
+        
+        .reset-btn:hover {
+            background: #4a5568;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(113, 128, 150, 0.4);
+        }
+        
+        .result {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .section-tabs {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+        
+        /* تصميم اختيار الصف */
+        .lottery-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 15px;
+            border: 3px solid #ff9800;
+        }
+        
+        .class-selection {
+            margin-top: 20px;
+        }
+        
+        .class-selection h4 {
+            color: #e65100;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .class-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .class-select-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 150px;
+        }
+        
+        .class-select-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+        }
+        
+        .class-select-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .class-icon {
+            font-size: 1.5em;
+        }
+        
+        .class-text {
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        /* تصميم النافذة المنبثقة */
+        .question-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 30px 25px;
+        }
+        
+        .question-display {
+            text-align: center;
+        }
+        
+        .question-number-display {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .question-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-right: 4px solid #667eea;
+        }
+        
+        .question-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            color: #2d3748;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: right;
+        }
+        
+        .modal-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(-5px);
+        }
+        
+        .modal-option.correct-answer {
+            background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+            border-color: #48bb78;
+            color: #22543d;
+            font-weight: bold;
+        }
+        
+        .modal-option.wrong-answer {
+            background: #fed7d7;
+            border-color: #f56565;
+            color: #742a2a;
+        }
+        
+        /* نافذة التهنئة */
+        .congratulations-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .congratulations-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        
+        .congratulations-content {
+            position: relative;
+            background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: congratsAnimation 0.6s ease-out;
+            border: 5px solid #fff;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        @keyframes congratsAnimation {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-10deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        .congrats-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+        
+        .congrats-title {
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .congrats-message {
+            color: white;
+            font-size: 1.3em;
+            margin: 0 0 25px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .congrats-close-btn {
+            background: white;
+            color: #4caf50;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .congrats-close-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+        
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: fireworkAnimation 2s ease-out;
+        }
+        
+        @keyframes fireworkAnimation {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .reveal-btn, .next-question-btn {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .reveal-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6);
+        }
+        
+        .next-question-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .next-question-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+        }
+        
+        /* تصميم لوحة التحكم */
+        .control-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 3px solid #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .control-panel h2 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin: 0 0 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .start-question-btn, .reset-game-btn {
+            padding: 15px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .start-question-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .start-question-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .start-question-btn:disabled {
+            background: #ccc !important;
+            cursor: not-allowed !important;
+            transform: none !important;
+            box-shadow: none !important;
+            opacity: 0.6;
+        }
+        
+        .reset-game-btn {
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+            box-shadow: 0 5px 15px rgba(113, 128, 150, 0.4);
+        }
+        
+        .reset-game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(113, 128, 150, 0.6);
+        }
+        
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .stat-label {
+            display: block;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            display: block;
+            color: #2d3748;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .lottery-section h3 {
+            color: #e65100;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        /* تصميم نموذج تسجيل الصفوف */
+        .class-registration {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #ff9800;
+        }
+        
+        .class-registration h4 {
+            color: #e65100;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .class-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: right;
+        }
+        
+        .input-group label {
+            color: #e65100;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffcc80;
+            border-radius: 8px;
+            font-size: 1em;
+            text-align: center;
+            transition: all 0.3s;
+            background: #fff8f0;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #ff9800;
+            background: white;
+            box-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+        }
+        
+        .input-group input::placeholder {
+            color: #ffab40;
+            font-style: italic;
+        }
+        
+        .setup-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .setup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+        }
+        
+        .edit-classes-btn {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(33, 150, 243, 0.4);
+            margin: 10px;
+        }
+        
+        .edit-classes-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.6);
+        }
+        
+
+        
+        .selected-class {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #4caf50;
+            display: inline-block;
+        }
+        
+        .class-label {
+            color: #2e7d32;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .class-name {
+            color: #1b5e20;
+            font-size: 1.3em;
+            font-weight: bold;
+            background: #c8e6c9;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            80% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 152, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+            }
+        }
+        
+        .lottery-wheel:hover {
+            animation: pulse 2s infinite;
+        }
+        
+        /* تصميم جدول النتائج */
+        .results-table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 3px solid #4caf50;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+        }
+        
+        .results-table-container h2 {
+            color: #2e7d32;
+            font-size: 1.4em;
+            margin: 0 0 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr 1fr 1.5fr;
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr 1fr 1.5fr;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .table-row:hover {
+            background: #e8f5e8;
+            transform: translateX(-3px);
+        }
+        
+        .table-cell {
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .table-header .table-cell {
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .class-name-cell {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 1.1em;
+        }
+        
+        .correct-cell {
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .incorrect-cell {
+            color: #f44336;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .total-cell {
+            color: #2196f3;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .percentage-cell {
+            color: #ff9800;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        /* إعلان الفائز */
+        .winner-announcement {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            animation: winnerGlow 2s infinite alternate;
+        }
+        
+        @keyframes winnerGlow {
+            0% {
+                box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            }
+            100% {
+                box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+        
+        .winner-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: bounce 1s infinite;
+        }
+        
+        .winner-text {
+            color: #e65100;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* معلومات المعد */
+        .creator-info {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .creator-info p {
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .section-tabs {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .class-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .class-select-btn {
+                min-width: 100%;
+                padding: 15px 20px;
+            }
+            
+            .lottery-section {
+                padding: 15px;
+            }
+            
+            .lottery-section h3 {
+                font-size: 1.2em;
+            }
+            
+            .class-inputs {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .class-registration {
+                padding: 15px;
+            }
+            
+            .class-registration h4 {
+                font-size: 1em;
+            }
+            
+            .results-table-container {
+                padding: 15px;
+            }
+            
+            .results-table-container h2 {
+                font-size: 1.2em;
+            }
+            
+            .table-header,
+            .table-row {
+                grid-template-columns: 1.5fr 1fr 1fr 0.8fr 1fr;
+                font-size: 0.9em;
+            }
+            
+            .table-cell {
+                padding: 10px 5px;
+                font-size: 0.8em;
+            }
+            
+            .creator-info p {
+                font-size: 1em;
+            }
+            
+            .winner-announcement {
+                padding: 15px;
+            }
+            
+            .winner-text {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header">
+    <h1 id="main-title">مسابقة اللغة العربية للصف الخامس</h1>
+    <p class="subtitle" id="subtitle">تحدي المعرفة والإبداع في لغتنا الجميلة</p><!-- اختيار الصف المجيب -->
+    <div class="lottery-section">
+     <h3>👥 اختيار الصف المجيب</h3><!-- نموذج تسجيل الصفوف -->
+     <div class="class-registration" id="class-registration">
+      <h4>📝 تسجيل أسماء الصفين المتنافسين</h4>
+      <div class="class-inputs">
+       <div class="input-group"><label for="class1">الصف الأول:</label> <input type="text" id="class1" placeholder="مثال: 5أ" maxlength="15">
+       </div>
+       <div class="input-group"><label for="class2">الصف الثاني:</label> <input type="text" id="class2" placeholder="مثال: 5ب" maxlength="15">
+       </div>
+      </div><button class="setup-btn" onclick="setupClasses()"> ✅ تأكيد أسماء الصفين </button>
+     </div><!-- أزرار اختيار الصف -->
+     <div class="class-selection" id="class-selection" style="display: none;">
+      <h4>🎯 اختر الصف المجيب بنقرة واحدة:</h4>
+      <div class="class-buttons"><button class="class-select-btn" id="select-class1-btn" onclick="selectClass(0)"> <span class="class-icon">🏫</span> <span class="class-text" id="class1-btn-text">الصف الأول</span> </button> <button class="class-select-btn" id="select-class2-btn" onclick="selectClass(1)"> <span class="class-icon">🏫</span> <span class="class-text" id="class2-btn-text">الصف الثاني</span> </button>
+      </div><button class="edit-classes-btn" onclick="editClasses()"> ✏️ تعديل أسماء الصفوف </button>
+     </div>
+     <div class="selected-class" id="selected-class" style="display: none;"><span class="class-label">الصف المختار للإجابة:</span> <span class="class-name" id="class-name">-</span>
+     </div>
+    </div>
+   </div><!-- نافذة السؤال المنبثقة -->
+   <div class="question-modal" id="question-modal" style="display: none;">
+    <div class="modal-overlay" onclick="closeQuestionModal()"></div>
+    <div class="modal-content">
+     <div class="modal-header">
+      <h3 id="modal-team-name">الصف المختار</h3><button class="close-btn" onclick="closeQuestionModal()">×</button>
+     </div>
+     <div class="modal-body">
+      <div class="question-display">
+       <div class="question-number-display" id="modal-question-number">
+        1
+       </div>
+       <div class="question-text" id="modal-question-text">
+        نص السؤال هنا
+       </div>
+       <div class="question-options" id="modal-question-options"><!-- خيارات السؤال -->
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer"><button class="reveal-btn" id="reveal-btn" onclick="revealAnswer()"> 🔍 كشف الإجابة الصحيحة </button> <button class="next-question-btn" id="next-question-btn" onclick="getNextQuestion()" style="display: none;"> ➡️ السؤال التالي </button>
+     </div>
+    </div>
+   </div><!-- نافذة التهنئة -->
+   <div class="congratulations-modal" id="congratulations-modal" style="display: none;">
+    <div class="congratulations-overlay" onclick="closeCongratulationsModal()"></div>
+    <div class="congratulations-content">
+     <div class="fireworks" id="fireworks"></div>
+     <div class="congrats-icon">
+      🎉
+     </div>
+     <h2 class="congrats-title">أحسنت!</h2>
+     <p class="congrats-message" id="congrats-message">إجابة ممتازة يا بطل!</p><button class="congrats-close-btn" onclick="closeCongratulationsModal()"> ✨ متابعة </button>
+    </div>
+   </div><!-- لوحة التحكم الرئيسية -->
+   <div class="control-panel">
+    <h2>🎯 لوحة تحكم المسابقة</h2>
+    <div class="control-buttons"><button class="start-question-btn" id="start-question-btn" onclick="startRandomQuestion()" disabled> 🎲 اختر سؤال عشوائي </button> <button class="reset-game-btn" onclick="resetGame()"> 🔄 إعادة تشغيل المسابقة </button>
+    </div>
+    <div class="game-stats">
+     <div class="stat-item"><span class="stat-label">الأسئلة المتبقية:</span> <span class="stat-value" id="remaining-questions">22</span>
+     </div>
+     <div class="stat-item"><span class="stat-label">الأسئلة المستخدمة:</span> <span class="stat-value" id="used-questions">0</span>
+     </div>
+    </div>
+   </div><!-- جدول النتائج -->
+   <div class="results-table-container">
+    <h2>📊 جدول النتائج</h2>
+    <div class="results-table">
+     <div class="table-header">
+      <div class="table-cell">
+       الصف
+      </div>
+      <div class="table-cell">
+       الإجابات الصحيحة
+      </div>
+      <div class="table-cell">
+       الإجابات الخاطئة
+      </div>
+      <div class="table-cell">
+       المجموع
+      </div>
+      <div class="table-cell">
+       النسبة المئوية
+      </div>
+     </div>
+     <div class="table-row" id="class1-row" style="display: none;">
+      <div class="table-cell class-name-cell" id="class1-name">
+       -
+      </div>
+      <div class="table-cell correct-cell" id="class1-correct">
+       0
+      </div>
+      <div class="table-cell incorrect-cell" id="class1-incorrect">
+       0
+      </div>
+      <div class="table-cell total-cell" id="class1-total">
+       0
+      </div>
+      <div class="table-cell percentage-cell" id="class1-percentage">
+       0%
+      </div>
+     </div>
+     <div class="table-row" id="class2-row" style="display: none;">
+      <div class="table-cell class-name-cell" id="class2-name">
+       -
+      </div>
+      <div class="table-cell correct-cell" id="class2-correct">
+       0
+      </div>
+      <div class="table-cell incorrect-cell" id="class2-incorrect">
+       0
+      </div>
+      <div class="table-cell total-cell" id="class2-total">
+       0
+      </div>
+      <div class="table-cell percentage-cell" id="class2-percentage">
+       0%
+      </div>
+     </div>
+    </div>
+    <div class="winner-announcement" id="winner-announcement" style="display: none;">
+     <div class="winner-icon">
+      🏆
+     </div>
+     <div class="winner-text" id="winner-text">
+      الفائز: -
+     </div>
+    </div>
+   </div><!-- معلومات المعد -->
+   <div class="creator-info">
+    <p>إعداد المسابقة : الأستاذ خليل البلوشي</p>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "مسابقة اللغة العربية للصف الخامس",
+            subtitle: "تحدي المعرفة والإبداع في لغتنا الجميلة",
+            button_text: "تحقق من النتيجة",
+            reset_text: "مسابقة جديدة",
+            primary_color: "#ff6b35",
+            secondary_color: "#f7931e",
+            background_color: "#fff8f0",
+            text_color: "#2d3748",
+            accent_color: "#28a745"
+        };
+
+        // جميع الأسئلة في مجموعة واحدة
+        const allQuestions = [
+            // أسئلة النحو والصرف
+            {
+                id: 1,
+                text: "الاسم المعرب هو الذي تتغير حركة آخره بتغير موقعه في الجملة",
+                category: "النحو والصرف",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 2,
+                text: "في جملة 'الطالبُ مجتهدٌ'، كلمة 'الطالبُ' هي:",
+                category: "النحو والصرف",
+                options: ["مبتدأ مرفوع", "خبر مرفوع", "فاعل مرفوع", "مفعول به منصوب"],
+                correct: 0
+            },
+            {
+                id: 3,
+                text: "الضمائر كلها مبنية",
+                category: "النحو والصرف",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 4,
+                text: "في جملة 'العلمُ نورٌ'، كلمة 'نورٌ' هي:",
+                category: "النحو والصرف",
+                options: ["خبر مرفوع بالضمة", "مبتدأ مرفوع بالضمة", "فاعل مرفوع", "نعت مرفوع"],
+                correct: 0
+            },
+            {
+                id: 5,
+                text: "الجملة الاسمية تبدأ دائمًا باسم",
+                category: "النحو والصرف",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 6,
+                text: "أسماء الإشارة من الأسماء:",
+                category: "النحو والصرف",
+                options: ["المبنية", "المعربة", "المنصوبة", "المجرورة"],
+                correct: 0
+            },
+            // أسئلة النصوص والأدب
+            {
+                id: 7,
+                text: "كانت الحمامة تخدم النبي سليمان عليه السلام بصدق وأمانة",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 8,
+                text: "أرسل النبي سليمان الحمامة لتوصيل الهدايا إلى الملوك",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                id: 9,
+                text: "كتب سليمان في الرسائل أن تُكرم الحمامة وتُعامل برعاية",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 10,
+                text: "الحمامة فتحت الرسائل لأنها أُمرت بذلك من النبي سليمان",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                id: 11,
+                text: "كانت الرسائل تحمل أوامر بتتويج الحمامة تاجًا",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 12,
+                text: "أمر النبي سليمان أن تكون الحمامة قائدةً لجميع الطيور",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 13,
+                text: "عندما فتحت الحمامة الرسائل، زاد احترام النبي سليمان لها",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                id: 14,
+                text: "ندمت الحمامة بعد أن خانت الأمانة",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 15,
+                text: "ادّعت الحمامة أنها فقدت الرسائل لأن الصقر هاجمها",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 16,
+                text: "سامح النبي سليمان الحمامة وأعطاها التاج بعد ندمها",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                id: 17,
+                text: "قول سليمان: 'من خان خانته الكرامة' يدل على أن الخائن يفقد مكانته واحترامه",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 18,
+                text: "في القصة قيمة دينية وهي الصبر على الأوامر الإلهية",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 19,
+                text: "الحمامة نالت الرياسة لأنها كانت ذكية وفضولية",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                id: 20,
+                text: "نبي الله سليمان يُعد مثالًا في العدل والحكمة",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                id: 21,
+                text: "الندم أعاد للحمامة ما فقدته من كرامة ورياسة",
+                category: "النصوص والأدب",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                id: 22,
+                text: "الفعل الماضي مبني دائماً",
+                category: "النحو والصرف",
+                options: ["صح", "خطأ"],
+                correct: 0
+            }
+        ];
+
+        let availableQuestions = [...allQuestions]; // نسخة من الأسئلة المتاحة
+        let usedQuestions = []; // الأسئلة المستخدمة
+        let currentQuestion = null; // السؤال الحالي
+        let selectedTeam = null; // الفريق المختار
+        let classes = [];
+        let classesSetup = false;
+        
+        // متغيرات تتبع النتائج
+        let classResults = {
+            class1: { correct: 0, incorrect: 0, name: '' },
+            class2: { correct: 0, incorrect: 0, name: '' }
+        };
+        
+        function setupClasses() {
+            const class1 = document.getElementById('class1').value.trim();
+            const class2 = document.getElementById('class2').value.trim();
+            
+            // التحقق من أن جميع الحقول مملوءة
+            if (!class1 || !class2) {
+                // عرض رسالة تنبيه مخصصة
+                const alertDiv = document.createElement('div');
+                alertDiv.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #f44336;
+                    color: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    font-weight: bold;
+                    z-index: 1000;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                `;
+                alertDiv.textContent = '⚠️ يرجى ملء أسماء الصفين المتنافسين';
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    document.body.removeChild(alertDiv);
+                }, 3000);
+                return;
+            }
+            
+            // حفظ أسماء الصفوف
+            classes = [class1, class2];
+            classesSetup = true;
+            
+            // تحديث بيانات النتائج
+            classResults.class1.name = class1;
+            classResults.class2.name = class2;
+            
+            // تحديث أزرار الاختيار بالأسماء الجديدة
+            updateClassButtons();
+            
+            // تحديث جدول النتائج
+            updateResultsTable();
+            
+            // إخفاء نموذج التسجيل وإظهار أزرار الاختيار
+            document.getElementById('class-registration').style.display = 'none';
+            document.getElementById('class-selection').style.display = 'block';
+            
+            // التأكد من أن زر السؤال العشوائي جاهز للتفعيل
+            const startQuestionBtn = document.getElementById('start-question-btn');
+            if (startQuestionBtn) {
+                startQuestionBtn.disabled = true; // سيتم تفعيله عند اختيار الصف
+            }
+            
+            // عرض رسالة نجاح
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #4caf50;
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 1000;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            successDiv.textContent = '✅ تم تسجيل أسماء الصفوف بنجاح!';
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(successDiv);
+            }, 2000);
+        }
+        
+        function updateClassButtons() {
+            // تحديث نصوص الأزرار بأسماء الصفوف
+            document.getElementById('class1-btn-text').textContent = classes[0];
+            document.getElementById('class2-btn-text').textContent = classes[1];
+        }
+        
+        function selectClass(classIndex) {
+            if (!classesSetup) return;
+            
+            selectedTeam = classes[classIndex];
+            
+            // تحديث عرض الصف المختار
+            const selectedClassDiv = document.getElementById('selected-class');
+            const className = document.getElementById('class-name');
+            const startQuestionBtn = document.getElementById('start-question-btn');
+            
+            className.textContent = selectedTeam;
+            selectedClassDiv.style.display = 'block';
+            
+            // تفعيل زر اختيار السؤال
+            if (startQuestionBtn) {
+                startQuestionBtn.disabled = false;
+                startQuestionBtn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                startQuestionBtn.style.cursor = 'pointer';
+            }
+            
+            // تأثير بصري للاختيار
+            selectedClassDiv.style.animation = 'bounce 0.6s ease-in-out';
+            setTimeout(() => {
+                selectedClassDiv.style.animation = '';
+            }, 600);
+            
+            // تحديث مظهر الأزرار
+            const allButtons = document.querySelectorAll('.class-select-btn');
+            allButtons.forEach((btn, index) => {
+                if (index === classIndex) {
+                    btn.style.background = 'linear-gradient(135deg, #ff9800 0%, #f57c00 100%)';
+                    btn.style.boxShadow = '0 8px 25px rgba(255, 152, 0, 0.6)';
+                    btn.style.transform = 'translateY(-3px)';
+                } else {
+                    btn.style.background = 'linear-gradient(135deg, #4caf50 0%, #388e3c 100%)';
+                    btn.style.boxShadow = '0 5px 15px rgba(76, 175, 80, 0.4)';
+                    btn.style.transform = 'translateY(0)';
+                }
+            });
+            
+            showNotification(`🎯 تم اختيار ${selectedTeam} للإجابة على السؤال`, 'success');
+        }
+        
+        function editClasses() {
+            // إظهار نموذج التسجيل وإخفاء أزرار الاختيار
+            document.getElementById('class-registration').style.display = 'block';
+            document.getElementById('class-selection').style.display = 'none';
+            document.getElementById('selected-class').style.display = 'none';
+            
+            // إعادة تعيين زر السؤال
+            document.getElementById('start-question-btn').disabled = true;
+            selectedTeam = null;
+            
+            // ملء الحقول بالقيم الحالية
+            document.getElementById('class1').value = classes[0] || '';
+            document.getElementById('class2').value = classes[1] || '';
+        }
+        
+
+        
+        // اختيار سؤال عشوائي وعرضه في النافذة المنبثقة
+        function startRandomQuestion() {
+            if (!selectedTeam || availableQuestions.length === 0) {
+                showNotification('⚠️ يجب اختيار فريق أولاً أو لا توجد أسئلة متبقية!', 'error');
+                return;
+            }
+            
+            // اختيار سؤال عشوائي من الأسئلة المتاحة
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            currentQuestion = availableQuestions[randomIndex];
+            
+            // إزالة السؤال من المتاحة وإضافته للمستخدمة
+            availableQuestions.splice(randomIndex, 1);
+            usedQuestions.push(currentQuestion);
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            // عرض السؤال في النافذة المنبثقة
+            showQuestionModal();
+        }
+        
+        // عرض النافذة المنبثقة مع السؤال
+        function showQuestionModal() {
+            const modal = document.getElementById('question-modal');
+            const teamName = document.getElementById('modal-team-name');
+            const questionNumber = document.getElementById('modal-question-number');
+            const questionText = document.getElementById('modal-question-text');
+            const questionOptions = document.getElementById('modal-question-options');
+            const revealBtn = document.getElementById('reveal-btn');
+            const nextBtn = document.getElementById('next-question-btn');
+            
+            // تحديث محتوى النافذة
+            teamName.textContent = `🎯 ${selectedTeam}`;
+            questionNumber.textContent = currentQuestion.id;
+            questionText.innerHTML = `
+                <span style="color: #667eea; font-size: 0.9em; font-weight: normal;">📚 ${currentQuestion.category}</span><br>
+                ${currentQuestion.text}
+            `;
+            
+            // عرض الخيارات
+            questionOptions.innerHTML = '';
+            currentQuestion.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'modal-option';
+                optionDiv.textContent = option;
+                optionDiv.setAttribute('data-index', index);
+                optionDiv.addEventListener('click', () => selectOption(index));
+                questionOptions.appendChild(optionDiv);
+            });
+            
+            // إعادة تعيين الأزرار
+            revealBtn.style.display = 'block';
+            nextBtn.style.display = 'none';
+            
+            // عرض النافذة
+            modal.style.display = 'flex';
+        }
+        
+        // كشف الإجابة الصحيحة
+        function revealAnswer() {
+            const options = document.querySelectorAll('.modal-option');
+            const revealBtn = document.getElementById('reveal-btn');
+            const nextBtn = document.getElementById('next-question-btn');
+            
+            options.forEach((option, index) => {
+                if (index === currentQuestion.correct) {
+                    option.classList.add('correct-answer');
+                } else {
+                    option.classList.add('wrong-answer');
+                }
+                option.style.cursor = 'default';
+            });
+            
+            // إخفاء زر الكشف وإظهار زر السؤال التالي
+            revealBtn.style.display = 'none';
+            nextBtn.style.display = 'block';
+        }
+        
+        // الانتقال للسؤال التالي
+        function getNextQuestion() {
+            closeQuestionModal();
+            
+            if (availableQuestions.length === 0) {
+                showNotification('🎉 تهانينا! انتهت جميع الأسئلة!', 'success');
+                return;
+            }
+            
+            // إعادة تعيين الاختيار للسؤال التالي
+            selectedTeam = null;
+            document.getElementById('selected-class').style.display = 'none';
+            document.getElementById('start-question-btn').disabled = true;
+            
+            // إعادة تعيين مظهر الأزرار
+            const allButtons = document.querySelectorAll('.class-select-btn');
+            allButtons.forEach((btn) => {
+                btn.style.background = 'linear-gradient(135deg, #4caf50 0%, #388e3c 100%)';
+                btn.style.boxShadow = '0 5px 15px rgba(76, 175, 80, 0.4)';
+                btn.style.transform = 'translateY(0)';
+            });
+            
+            showNotification('🎯 اختر الصف التالي للإجابة على السؤال الجديد', 'info');
+        }
+        
+        // تحديث جدول النتائج
+        function updateResultsTable() {
+            if (!classesSetup) return;
+            
+            // إظهار صفوف الجدول
+            document.getElementById('class1-row').style.display = 'grid';
+            document.getElementById('class2-row').style.display = 'grid';
+            
+            // تحديث أسماء الصفوف
+            document.getElementById('class1-name').textContent = classResults.class1.name;
+            document.getElementById('class2-name').textContent = classResults.class2.name;
+            
+            // تحديث النتائج لكل صف
+            updateClassResults('class1');
+            updateClassResults('class2');
+            
+            // تحديث إعلان الفائز
+            updateWinnerAnnouncement();
+        }
+        
+        // تحديث نتائج صف معين
+        function updateClassResults(classKey) {
+            const results = classResults[classKey];
+            const total = results.correct + results.incorrect;
+            const percentage = total > 0 ? Math.round((results.correct / total) * 100) : 0;
+            
+            document.getElementById(`${classKey}-correct`).textContent = results.correct;
+            document.getElementById(`${classKey}-incorrect`).textContent = results.incorrect;
+            document.getElementById(`${classKey}-total`).textContent = total;
+            document.getElementById(`${classKey}-percentage`).textContent = `${percentage}%`;
+        }
+        
+        // تحديث إعلان الفائز
+        function updateWinnerAnnouncement() {
+            const class1Total = classResults.class1.correct + classResults.class1.incorrect;
+            const class2Total = classResults.class2.correct + classResults.class2.incorrect;
+            
+            // عرض الفائز فقط إذا كان هناك أسئلة مجابة
+            if (class1Total === 0 && class2Total === 0) {
+                document.getElementById('winner-announcement').style.display = 'none';
+                return;
+            }
+            
+            const class1Percentage = class1Total > 0 ? (classResults.class1.correct / class1Total) * 100 : 0;
+            const class2Percentage = class2Total > 0 ? (classResults.class2.correct / class2Total) * 100 : 0;
+            
+            const winnerText = document.getElementById('winner-text');
+            const winnerAnnouncement = document.getElementById('winner-announcement');
+            
+            if (class1Percentage > class2Percentage) {
+                winnerText.textContent = `🏆 الفائز: ${classResults.class1.name}`;
+                winnerAnnouncement.style.display = 'block';
+            } else if (class2Percentage > class1Percentage) {
+                winnerText.textContent = `🏆 الفائز: ${classResults.class2.name}`;
+                winnerAnnouncement.style.display = 'block';
+            } else if (class1Percentage === class2Percentage && class1Percentage > 0) {
+                winnerText.textContent = '🤝 تعادل بين الفريقين!';
+                winnerAnnouncement.style.display = 'block';
+            } else {
+                winnerAnnouncement.style.display = 'none';
+            }
+        }
+        
+        // اختيار خيار من قبل الطالب
+        function selectOption(selectedIndex) {
+            const options = document.querySelectorAll('.modal-option');
+            
+            // التحقق من وجود إجابة مسبقة
+            const hasSelectedAnswer = Array.from(options).some(option => 
+                option.classList.contains('selected') || 
+                option.classList.contains('final-answer')
+            );
+            
+            // منع التعديل إذا كان هناك إجابة مسبقة
+            if (hasSelectedAnswer) {
+                showNotification('⚠️ لا يمكن تعديل الإجابة بعد الاختيار الأول!', 'warning');
+                return;
+            }
+            
+            // تحديد الخيار المختار
+            const selectedOption = options[selectedIndex];
+            selectedOption.classList.add('selected');
+            selectedOption.classList.add('final-answer');
+            selectedOption.style.background = '#e3f2fd';
+            selectedOption.style.borderColor = '#2196f3';
+            selectedOption.style.fontWeight = 'bold';
+            
+            // تعطيل جميع الخيارات لمنع التعديل
+            options.forEach(option => {
+                option.style.cursor = 'not-allowed';
+                option.style.opacity = '0.7';
+                if (!option.classList.contains('final-answer')) {
+                    option.style.background = '#f5f5f5';
+                    option.style.color = '#999';
+                }
+            });
+            
+            // إبقاء الخيار المختار واضحاً
+            selectedOption.style.opacity = '1';
+            selectedOption.style.cursor = 'default';
+            
+            // التحقق من صحة الإجابة وتسجيل النتيجة
+            const isCorrect = selectedIndex === currentQuestion.correct;
+            recordAnswer(isCorrect);
+            
+            if (isCorrect) {
+                // إجابة صحيحة - عرض نافذة التهنئة
+                setTimeout(() => {
+                    showCongratulationsModal();
+                }, 500);
+            } else {
+                // إجابة خاطئة - عرض تنبيه لطيف
+                setTimeout(() => {
+                    showIncorrectFeedback();
+                }, 500);
+            }
+        }
+        
+        // تسجيل الإجابة في النتائج
+        function recordAnswer(isCorrect) {
+            if (!selectedTeam || !classesSetup) return;
+            
+            // تحديد أي صف أجاب
+            const classKey = selectedTeam === classResults.class1.name ? 'class1' : 'class2';
+            
+            // تسجيل النتيجة
+            if (isCorrect) {
+                classResults[classKey].correct++;
+            } else {
+                classResults[classKey].incorrect++;
+            }
+            
+            // تحديث جدول النتائج
+            updateResultsTable();
+        }
+        
+        // عرض نافذة التهنئة
+        function showCongratulationsModal() {
+            const modal = document.getElementById('congratulations-modal');
+            const message = document.getElementById('congrats-message');
+            
+            // رسائل تهنئة متنوعة
+            const congratsMessages = [
+                `إجابة ممتازة يا ${selectedTeam}! 🌟`,
+                `أحسنت يا أبطال ${selectedTeam}! 🏆`,
+                `رائع جداً يا ${selectedTeam}! 👏`,
+                `إجابة صحيحة يا نجوم ${selectedTeam}! ⭐`,
+                `ممتاز يا فريق ${selectedTeam}! 🎯`
+            ];
+            
+            const randomMessage = congratsMessages[Math.floor(Math.random() * congratsMessages.length)];
+            message.textContent = randomMessage;
+            
+            // عرض النافذة
+            modal.style.display = 'flex';
+            
+            // إضافة الألعاب النارية
+            createFireworks();
+        }
+        
+        // إنشاء تأثير الألعاب النارية
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            fireworksContainer.innerHTML = '';
+            
+            const colors = ['#ff6b35', '#f7931e', '#4caf50', '#2196f3', '#9c27b0', '#e91e63'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    fireworksContainer.appendChild(firework);
+                    
+                    // إزالة العنصر بعد انتهاء الحركة
+                    setTimeout(() => {
+                        if (fireworksContainer.contains(firework)) {
+                            fireworksContainer.removeChild(firework);
+                        }
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+        
+        // عرض تنبيه للإجابة الخاطئة
+        function showIncorrectFeedback() {
+            const selectedOption = document.querySelector('.modal-option.selected');
+            if (selectedOption) {
+                selectedOption.style.background = '#ffebee';
+                selectedOption.style.borderColor = '#f44336';
+                selectedOption.style.color = '#c62828';
+                
+                // إضافة رسالة تشجيعية
+                const encouragementDiv = document.createElement('div');
+                encouragementDiv.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #ff9800;
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 25px;
+                    font-weight: bold;
+                    z-index: 3000;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    animation: bounce 0.6s ease-in-out;
+                `;
+                encouragementDiv.textContent = `💪 حاول مرة أخرى يا ${selectedTeam}!`;
+                document.body.appendChild(encouragementDiv);
+                
+                setTimeout(() => {
+                    if (document.body.contains(encouragementDiv)) {
+                        document.body.removeChild(encouragementDiv);
+                    }
+                }, 2000);
+            }
+        }
+        
+        // إغلاق نافذة التهنئة
+        function closeCongratulationsModal() {
+            const modal = document.getElementById('congratulations-modal');
+            modal.style.display = 'none';
+        }
+        
+        // إغلاق النافذة المنبثقة
+        function closeQuestionModal() {
+            const modal = document.getElementById('question-modal');
+            modal.style.display = 'none';
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            document.getElementById('remaining-questions').textContent = availableQuestions.length;
+            document.getElementById('used-questions').textContent = usedQuestions.length;
+        }
+        
+        // إعادة تشغيل المسابقة
+        function resetGame() {
+            // إعادة تعيين الأسئلة
+            availableQuestions = [...allQuestions];
+            usedQuestions = [];
+            currentQuestion = null;
+            selectedTeam = null;
+            
+            // إعادة تعيين النتائج
+            classResults.class1.correct = 0;
+            classResults.class1.incorrect = 0;
+            classResults.class2.correct = 0;
+            classResults.class2.incorrect = 0;
+            
+            // إعادة تعيين واجهة المستخدم
+            document.getElementById('selected-class').style.display = 'none';
+            document.getElementById('start-question-btn').disabled = true;
+            closeQuestionModal();
+            
+            // تحديث الإحصائيات والنتائج
+            updateStats();
+            updateResultsTable();
+            
+            showNotification('🔄 تم إعادة تشغيل المسابقة بنجاح!', 'success');
+        }
+        
+        // عرض الإشعارات
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const colors = {
+                success: '#4caf50',
+                error: '#f44336',
+                info: '#2196f3',
+                warning: '#ff9800'
+            };
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${colors[type]};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 2000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                animation: slideInRight 0.3s ease-out;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // تهيئة المسابقة عند تحميل الصفحة
+        function initializeGame() {
+            updateStats();
+            
+            // إضافة تأثيرات الحركة للإشعارات
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('main-title');
+            const subtitle = document.getElementById('subtitle');
+            const checkBtn = document.getElementById('check-btn');
+            const resetBtn = document.getElementById('reset-btn');
+
+            mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            checkBtn.textContent = config.button_text || defaultConfig.button_text;
+            resetBtn.textContent = config.reset_text || defaultConfig.reset_text;
+
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+
+            document.body.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            document.querySelector('.header').style.borderBottomColor = primaryColor;
+            document.querySelectorAll('.question').forEach(q => {
+                q.style.background = backgroundColor;
+                q.style.borderRightColor = primaryColor;
+            });
+            document.querySelectorAll('.question-number').forEach(num => {
+                num.style.background = primaryColor;
+            });
+            document.querySelectorAll('.option:hover').forEach(opt => {
+                opt.style.borderColor = primaryColor;
+            });
+            checkBtn.style.background = primaryColor;
+            document.querySelector('.result').style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            document.querySelectorAll('h1, .question-header, .option label').forEach(el => {
+                el.style.color = textColor;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle]
+                ])
+            });
+        }
+
+        // تهيئة المسابقة عند تحميل الصفحة
+        initializeGame();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'999d5e04f062f9f8',t:'MTc2MjM1NjM2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
